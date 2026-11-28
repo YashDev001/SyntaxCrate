@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SyntaxCrate — Online Developer Tools Platform
+
+SyntaxCrate is a fast, privacy-first collection of **19 browser-based developer utilities** built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **React Icons**. Every tool processes data locally in the user's browser with zero server storage.
+
+## Included Tools
+
+### Core Tools
+- **JSON Formatter** (`/json-formatter`) — Format, minify, validate, and download JSON.
+- **JWT Decoder** (`/jwt-decoder`) — Decode JWT header, payload, and expiration status (with signature-verification security notice).
+- **Base64 Converter** (`/base64-converter`) — UTF-8-safe Base64 encode/decode with mode swap.
+- **Regex Tester** (`/regex-tester`) — Live match highlighting, flags (`g`, `i`, `m`, `s`), capture groups, and ReDoS protection.
+
+### Additional Tools
+- URL Encoder / Decoder (`/url-encoder-decoder`)
+- HTML Formatter (`/html-formatter`)
+- CSS Minifier (`/css-minifier`)
+- JavaScript Minifier (`/js-minifier`)
+- XML Formatter (`/xml-formatter`)
+- UUID Generator (`/uuid-generator`)
+- Hash Generator (`/hash-generator`)
+- Timestamp Converter (`/timestamp-converter`)
+- Word Counter (`/word-counter`)
+- Markdown Previewer (`/markdown-previewer`)
+- Password Generator (`/password-generator`)
+- SQL Formatter (`/sql-formatter`)
+- Color Converter (`/color-converter`)
+- HTML Entity Encoder / Decoder (`/html-entity-encoder`)
+- JSON to CSV Converter (`/json-to-csv`)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+## Deploying to Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Set the environment variable `NEXT_PUBLIC_SITE_URL` to your production domain (e.g. `https://SyntaxCrate.yourdomain.com`).
+4. Click **Deploy** — Vercel automatically builds and serves the Next.js App Router project.
