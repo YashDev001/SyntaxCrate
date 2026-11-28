@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowRight, FiShield } from "react-icons/fi";
+import { FiArrowRight, FiShield, FiZap } from "react-icons/fi";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { SearchCommand } from "@/components/shared/SearchCommand";
 import { ToolCard } from "@/components/shared/ToolCard";
@@ -7,12 +7,12 @@ import { ToolIcon } from "@/components/shared/ToolIcon";
 import { HOMEPAGE_FAQS, HOMEPAGE_FEATURES, SITE_CONFIG } from "@/constants/site";
 import { TOOL_CATEGORIES, TOOLS } from "@/constants/tools";
 const QUICK_LAUNCH_SLUGS = [
+    "ai-assistant",
     "json-formatter",
     "jwt-decoder",
     "base64-converter",
     "regex-tester",
     "uuid-generator",
-    "timestamp-converter",
 ];
 export default function HomePage() {
     const popularTools = TOOLS.filter((t) => t.isPopular);
@@ -27,7 +27,7 @@ export default function HomePage() {
         <section className="py-16 text-center sm:py-24">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3.5 py-1 text-xs font-medium text-indigo-800 dark:border-indigo-900/60 dark:bg-indigo-950/50 dark:text-indigo-300">
             <FiShield className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true"/>
-            <span>100% Browser-Based · Zero Server Storage</span>
+            <span>Browser-First Utilities · Powered by Gemini AI</span>
           </div>
 
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl lg:text-6xl dark:text-white">
@@ -57,10 +57,76 @@ export default function HomePage() {
                 <span>Explore All {TOOLS.length} Tools</span>
                 <FiArrowRight className="h-4 w-4" aria-hidden="true"/>
               </Link>
-              <Link href="/json-formatter" className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
-                Try JSON Formatter
+              <Link href="/ai-assistant" className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 px-5 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-900/60 dark:bg-indigo-950/50 dark:text-indigo-300 dark:hover:bg-indigo-950">
+                <FiZap className="h-4 w-4" aria-hidden="true"/>
+                <span>Try AI Code Assistant</span>
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* AI-Powered Features Spotlight */}
+        <section className="border-t border-zinc-200 py-14 dark:border-zinc-800">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+                <FiZap className="h-3.5 w-3.5" aria-hidden="true"/>
+                <span>AI-Powered</span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                Build Faster with Gemini AI
+              </h2>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Optional AI workflows built right alongside our 100% browser-only utilities.
+              </p>
+            </div>
+            <Link href="/ai-assistant" className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
+              Open AI Assistant →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                title: "JSON → TypeScript",
+                description: "Paste any JSON payload and generate clean, idiomatic TypeScript interfaces in one click.",
+                href: "/ai-assistant",
+                badge: "AI Assistant",
+              },
+              {
+                title: "Plain English → SQL",
+                description: "Describe the query you need in plain English and get formatted ANSI SQL ready to run.",
+                href: "/ai-assistant",
+                badge: "AI Assistant",
+              },
+              {
+                title: "AI Regex Generator",
+                description: "Describe a pattern in English inside Regex Tester to auto-fill regex, flags, and explanation.",
+                href: "/regex-tester",
+                badge: "Regex Tester",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/60 to-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/60 hover:shadow-md dark:border-indigo-900/50 dark:from-indigo-950/30 dark:to-zinc-900/70 dark:hover:border-indigo-500/60"
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white dark:bg-indigo-500">
+                    <FiZap className="h-4 w-4" aria-hidden="true"/>
+                  </span>
+                  <span className="rounded-full border border-indigo-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800 dark:bg-zinc-950 dark:text-indigo-300">
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold text-zinc-950 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {item.description}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
 

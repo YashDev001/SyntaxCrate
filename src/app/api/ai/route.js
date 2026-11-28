@@ -41,7 +41,8 @@ function buildSystemInstruction(mode) {
 }
 export async function POST(request) {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
-    const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+    const rawModel = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+    const model = rawModel.replace(/^models\//, "");
     if (!apiKey || apiKey === "your_gemini_api_key_here") {
         return NextResponse.json({
             error: "Gemini AI is not configured. Set GEMINI_API_KEY and GEMINI_MODEL in your environment variables.",
@@ -74,6 +75,7 @@ export async function POST(request) {
     try {
         const geminiRes = await fetch(endpoint, {
             method: "POST",
+            signal: AbortSignal.timeout(15000),
             headers: {
                 "Content-Type": "application/json",
                 "x-goog-api-key": apiKey,
@@ -97,9 +99,18 @@ export async function POST(request) {
         });
         if (!geminiRes.ok) {
             const errText = await geminiRes.text();
+            let apiMessage = "";
+            try {
+                const parsedErr = JSON.parse(errText);
+                apiMessage = parsedErr?.error?.message || "";
+            }
+            catch {
+                apiMessage = "";
+            }
             return NextResponse.json({
-                error: `Gemini API request failed (${geminiRes.status}). Check GEMINI_API_KEY and GEMINI_MODEL.`,
-                details: process.env.NODE_ENV === "development" ? errText : undefined,
+                error: apiMessage
+                    ? `Gemini API (${geminiRes.status}): ${apiMessage}`
+                    : `Gemini API request failed (${geminiRes.status}). Check GEMINI_API_KEY and GEMINI_MODEL.`,
             }, { status: 502 });
         }
         const data = (await geminiRes.json());
@@ -127,7 +138,10 @@ export async function POST(request) {
             .trim();
         return NextResponse.json({ result: cleaned });
     }
-    catch {
+    catch (err) {
+        if (err instanceof Error && err.name === "TimeoutError") {
+            return NextResponse.json({ error: "Gemini API timed out after 15s. Please try again." }, { status: 504 });
+        }
         return NextResponse.json({ error: "Unable to reach Gemini API. Please try again." }, { status: 502 });
     }
 }

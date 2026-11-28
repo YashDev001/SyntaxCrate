@@ -59,6 +59,7 @@ export function AiAssistantTool() {
         try {
             const res = await fetch("/api/ai", {
                 method: "POST",
+                signal: AbortSignal.timeout(20000),
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ mode, prompt: input }),
             });
