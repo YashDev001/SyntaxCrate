@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: "Everything Developers Need, In One Place.",
   description:
     "Free online developer tools to format, encode, decode, validate and optimize your code. Fast, secure and easy to use.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://syntaxcrate.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://syntax-crate.vercel.app",
   email: "hello@syntaxcrate.dev",
   githubUrl: "https://github.com",
 } as const;
